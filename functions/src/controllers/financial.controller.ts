@@ -1,12 +1,12 @@
 import { Request, Response } from "express";
 import { ZodError } from "zod";
-import { ExtractFinancialRequestSchema } from "../schemas/request.schema";
+import { ExtractRequestSchema } from "../schemas/request.schema";
 import { ExtractorService } from "../services/extractor.service";
 
 export class FinancialController {
   public static async extractFinancial(req: Request, res: Response): Promise<void> {
     try {
-      const validationResult = ExtractFinancialRequestSchema.safeParse(req.body);
+      const validationResult = ExtractRequestSchema.safeParse(req.body);
 
       if (!validationResult.success) {
         res.status(400).json({

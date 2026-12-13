@@ -1,25 +1,36 @@
 import { Request, Response } from "express";
 import { ZodError } from "zod";
-import { ExtractRequestSchema } from "../schemas/request.schema";
+import { ExtractRequestSchema, RequestHeadersSchema } from "../schemas/request.schema";
 import { ExtractorService } from "../services/extractor.service";
 
 export class DisciplinesController {
   public static async extract(req: Request, res: Response): Promise<void> {
     try {
-      const validationResult = ExtractRequestSchema.safeParse(req.body);
-
-      if (!validationResult.success) {
+      const headersValidation = RequestHeadersSchema.safeParse(req.headers);
+      if (!headersValidation.success) {
         res.status(400).json({
           success: false,
-          error: "Invalid request payload",
-          details: validationResult.error.flatten(),
+          error: "Invalid request headers",
+          details: headersValidation.error.flatten(),
         });
         return;
       }
 
-      const extractedData = await ExtractorService.extractFromHtml(
-        validationResult.data
+      const payloadValidation = ExtractRequestSchema.safeParse(req.body);
+
+      if (!payloadValidation.success) {
+        res.status(400).json({
+          success: false,
+          error: "Invalid request payload",
+          details: payloadValidation.error.flatten(),
+        });
+        return;
+      }
+
+      const extractedData = await ExtractorService.extractDisciplinesFromHtml(
+        payloadValidation.data
       );
+      extractedData["userId"] = headersValidation.data["x-user-id"];
 
       res.status(200).json({
         success: true,

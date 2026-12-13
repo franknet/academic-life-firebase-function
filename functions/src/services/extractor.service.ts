@@ -1,7 +1,6 @@
 import { zodResponseFormat } from "openai/helpers/zod";
 import { getOpenAIClient, OPENAI_DEFAULT_MODEL } from "../config/openai";
 import {
-  ExtractFinancialRequest,
   ExtractRequest,
 } from "../schemas/request.schema";
 import {
@@ -18,7 +17,7 @@ export class ExtractorService {
   /**
    * Extracts structured student portal data from raw HTML using OpenAI and Zod schema.
    */
-  public static async extractFromHtml(
+  public static async extractDisciplinesFromHtml(
     params: ExtractRequest
   ): Promise<DisciplinesDataSchema> {
     const openai = getOpenAIClient();
@@ -30,11 +29,9 @@ Your objective:
 2. If certain fields are not found in the HTML, populate them with null or empty arrays as defined by the schema.
 3. Be resilient to various languages (e.g. Portuguese, Spanish, English) and university portal formats (SIA, Blackboard, Canvas, Moodle, Totvs, Lyceum, etc.).
 4. Never invent data that is not present or implied in the HTML.
-5. Set extractedAt to current ISO timestamp.
-6. NEVER extract private data such as emails, passwords and personal identification information.`;
+5. NEVER extract private data such as emails, passwords and personal identification information.`;
 
     const userMessageContent = [
-      `Portal Context / Type: ${params.portalType || "general"}`,
       params.additionalInstructions
         ? `Special Instructions: ${params.additionalInstructions}`
         : null,
@@ -69,12 +66,11 @@ Your objective:
 
     return parsedData;
   }
-
   /**
    * Extracts financial statement data (Posição Financeira) from student portal HTML.
    */
   public static async extractFinancialFromHtml(
-    params: ExtractFinancialRequest
+    params: ExtractRequest
   ): Promise<FinancialDataSchema> {
     const openai = getOpenAIClient();
     const sanitizedHtml = cleanHtml(params.html);
@@ -85,8 +81,7 @@ Your objective:
 2. If certain fields are not found in the HTML, populate them with null or empty arrays as defined by the schema.
 3. Be resilient to various languages (e.g. Portuguese, Spanish, English) and university portal formats (SIA, Blackboard, Canvas, Moodle, Totvs, Lyceum, etc.).
 4. Never invent data that is not present or implied in the HTML.
-5. Set extractedAt to current ISO timestamp.
-6. NEVER extract private data such as emails, passwords and personal identification information.`;
+5. NEVER extract private data such as emails, passwords and personal identification information.`;
 
     const userMessageContent = [
       params.additionalInstructions
