@@ -3,7 +3,6 @@ import { FinancialController } from "../controllers/financial.controller";
 
 const router = Router();
 
-router.post("/extract", FinancialController.extractFinancial);
-router.post("/", FinancialController.extractFinancial);
+router.post("/import", FinancialController.extractFinancial);
 
 export default router;

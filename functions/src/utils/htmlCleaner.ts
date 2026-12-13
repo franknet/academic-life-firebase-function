@@ -32,6 +32,8 @@ export function cleanHtml(
     return "";
   }
 
+  console.log("Html before cleaning", rawHtml);
+
   const {
     removeNavAndFooters = true,
     removeHiddenInputs = true,
@@ -162,6 +164,7 @@ export function cleanHtml(
 
   // Get cleaned HTML inside body or root
   const bodyHtml = $("body").length ? $("body").html() : $.html();
+  console.log("Html after cleaning", bodyHtml);
 
   // 8. Normalize whitespace to reduce token count
   return (bodyHtml || "")

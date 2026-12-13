@@ -3,7 +3,7 @@ import { ZodError } from "zod";
 import { ExtractRequestSchema } from "../schemas/request.schema";
 import { ExtractorService } from "../services/extractor.service";
 
-export class PortalController {
+export class DisciplinesController {
   public static async extract(req: Request, res: Response): Promise<void> {
     try {
       const validationResult = ExtractRequestSchema.safeParse(req.body);

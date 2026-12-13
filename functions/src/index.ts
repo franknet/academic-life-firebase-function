@@ -1,9 +1,12 @@
 import { onRequest } from "firebase-functions/v2/https";
 import * as admin from "firebase-admin";
 import { createApp } from "./app";
+import { onDisciplinesWritten } from "./triggers/firestore.triggers";
 
 // Initialize Firebase Admin SDK
 admin.initializeApp();
+
+export const firestoreOnDisciplinesWritten = onDisciplinesWritten();
 
 const app = createApp();
 

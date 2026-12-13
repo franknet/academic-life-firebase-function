@@ -136,13 +136,9 @@ export const FinancialSummarySchema = z.object({
 /**
  * Main financial schema representing the student's financial statement (Posição Financeira).
  */
-export const financialScheme = z.object({
-  student: FinancialStudentHeaderSchema.describe("Student and enrollment header information"),
+export const FinancialSchema = z.object({
   items: z.array(FinancialItemSchema).describe("List of all financial installments, fees and debt entries"),
   summary: FinancialSummarySchema.describe("Financial summary with totals and counts"),
-  extractedAt: z.string().describe("ISO timestamp when the extraction was performed"),
 });
 
-export type FinancialScheme = z.infer<typeof financialScheme>;
-export type FinancialItem = z.infer<typeof FinancialItemSchema>;
-export type FinancialStudentHeader = z.infer<typeof FinancialStudentHeaderSchema>;
+export type FinancialDataSchema = z.infer<typeof FinancialSchema>;

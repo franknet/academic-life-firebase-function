@@ -1,6 +1,7 @@
 import express, { Express } from "express";
 import cors from "cors";
 import financialRoutes from "./routes/financial.routes";
+import disciplinesRoutes from "./routes/disiplines.routes";
 
 export function createApp(): Express {
   const app = express();
@@ -12,7 +13,8 @@ export function createApp(): Express {
   app.use(express.urlencoded({ extended: true, limit: "20mb" }));
 
   // Routes
-  app.use("/portal/financial", financialRoutes);
+  app.use("/disciplines", disciplinesRoutes);
+  app.use("/financial", financialRoutes);
 
   // Catch-all 404
   app.use((_req, res) => {
