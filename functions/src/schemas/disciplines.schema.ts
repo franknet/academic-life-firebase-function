@@ -39,8 +39,10 @@ export const DisciplinesSummarySchema = z.object({
 });
 
 export const DisciplinesSchema = z.object({
+  userId: z.string().describe("User auth uid from firebase provided as parameter"),
+  summarized: z.boolean().default(true).describe("Whether the data has been summarized or not by the AI"),
   summary: DisciplinesSummarySchema.describe("Overall academic performance and credit progress"),
-  courses: z.array(DisciplineSchema).describe("List of enrolled or historical courses/disciplines"),
+  disciplines: z.array(DisciplineSchema).describe("List of enrolled or historical disciplines"),
 });
 
 export type DisciplinesDataSchema = z.infer<typeof DisciplinesSchema>;

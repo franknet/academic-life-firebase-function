@@ -50,7 +50,7 @@ Your objective:
       ],
       response_format: zodResponseFormat(
         DisciplinesSchema,
-        "student_portal_data"
+        "disciplines_data"
       ),
     });
 
@@ -63,7 +63,6 @@ Your objective:
       }
       throw new Error("Failed to extract data: OpenAI returned an empty response.");
     }
-
     return parsedData;
   }
   /**

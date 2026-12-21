@@ -1,0 +1,63 @@
+rules_version = '2';
+
+// Simplified rules: authentication and ownership checks only.
+// Field/schema/type/enum/size validations are intentionally omitted.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    match /users/{userId} {
+      // Owner-only profile access; listing and deleting user profiles are disabled.
+      allow get, create, update: if isOwner(userId);
+      allow list, delete: if false;
+
+      match /disciplines/{disciplineId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /schedule_events/{eventId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /payments/{paymentId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // Delete is disabled to preserve the purchase audit trail.
+      // Once receipt verification moves to Cloud Functions, lock create/update to false.
+      match /subscriptions/{subscriptionId} {
+        allow read, create, update: if isOwner(userId);
+        allow delete: if false;
+      }
+
+      // Summary documents are read-only for clients; written by Cloud Functions (Admin SDK).
+      match /dashboard/summary {
+        allow get: if isOwner(userId);
+        allow list, write: if false;
+      }
+
+      match /disciplines_summary/summary {
+        allow get: if isOwner(userId);
+        allow list, write: if false;
+      }
+
+      match /schedule_summary/summary {
+        allow get: if isOwner(userId);
+        allow list, write: if false;
+      }
+
+      match /finance/summary {
+        allow get: if isOwner(userId);
+        allow list, write: if false;
+      }
+    }
+
+    // Default deny catch-all.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

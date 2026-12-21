@@ -137,6 +137,7 @@ export const FinancialSummarySchema = z.object({
  * Main financial schema representing the student's financial statement (Posição Financeira).
  */
 export const FinancialSchema = z.object({
+  summarized: z.boolean().default(true).describe("Whether the data has been summarized or not"),
   items: z.array(FinancialItemSchema).describe("List of all financial installments, fees and debt entries"),
   summary: FinancialSummarySchema.describe("Financial summary with totals and counts"),
 });
